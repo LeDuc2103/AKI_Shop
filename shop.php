@@ -21,7 +21,7 @@ $offset = ($current_page - 1) * $items_per_page;
 // Lấy danh sách danh mục
 $categories = array();
 try {
-    $stmt = $conn->prepare("SELECT * FROM danh_muc ORDER BY id_danhmuc ASC");
+    $stmt = $conn->prepare("SELECT id_danhmuc, ten_danhmuc FROM danh_muc ORDER BY id_danhmuc ASC");
     $stmt->execute();
     $categories = $stmt->fetchAll();
 } catch (PDOException $e) {
@@ -86,7 +86,7 @@ try {
                   $where_clause";
     
     // Query lấy sản phẩm
-    $product_sql = "SELECT sp.*, dm.ten_danhmuc 
+    $product_sql = "SELECT sp.id_sanpham, sp.ten_sanpham, sp.hinh_anh, sp.gia, sp.gia_khuyen_mai
                     FROM san_pham sp 
                     LEFT JOIN danh_muc dm ON sp.id_danhmuc = dm.id_danhmuc 
                     $where_clause 

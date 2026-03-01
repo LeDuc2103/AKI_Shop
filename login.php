@@ -23,8 +23,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             // Kiểm tra tài khoản
             if ($user) {
-                // 2. Kiểm tra mật khẩu
-                if ($user['password'] === md5($password)) {
+                // 2. Kiểm tra mật khẩu (bcrypt hoặc MD5 cho tài khoản cũ)
+                $passwordOk = password_verify($password, $user['password']);
+                if (!$passwordOk && $user['password'] === md5($password)) {
+                    // Tài khoản cũ dùng MD5 — nâng cấp lên bcrypt
+                    $newHash = password_hash($password, PASSWORD_DEFAULT);
+                    $upStmt = $conn->prepare("UPDATE user SET password = ? WHERE ma_user = ?");
+                    $upStmt->execute(array($newHash, $user['ma_user']));
+                    $passwordOk = true;
+                }
+                if ($passwordOk) {
                     
                     // 3. KIỂM TRA TRẠNG THÁI 'LOCKED'
                     if (isset($user['trang_thai']) && $user['trang_thai'] === 'locked') {

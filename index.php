@@ -31,7 +31,7 @@ try {
     $conn = $db->getConnection();
     
     // Lấy banners cho trang chủ
-    $stmt = $conn->prepare("SELECT * FROM banners WHERE loai_banner = 'Trang_chu' ORDER BY created_at DESC");
+    $stmt = $conn->prepare("SELECT hinh_anh FROM banners WHERE loai_banner = 'Trang_chu' ORDER BY created_at DESC");
     $stmt->execute();
     $banners = $stmt->fetchAll();
     
@@ -43,7 +43,7 @@ try {
     $featured_total_pages = ceil($featured_total / $items_per_page);
     
     // Lấy sản phẩm khuyến mãi (gia_khuyen_mai > 0) với phân trang
-    $stmt = $conn->prepare("SELECT * FROM san_pham WHERE gia_khuyen_mai > 0 ORDER BY created_at DESC LIMIT :limit OFFSET :offset");
+    $stmt = $conn->prepare("SELECT id_sanpham, ten_sanpham, hinh_anh, gia, gia_khuyen_mai FROM san_pham WHERE gia_khuyen_mai > 0 ORDER BY created_at DESC LIMIT :limit OFFSET :offset");
     $stmt->bindValue(':limit', $items_per_page, PDO::PARAM_INT);
     $stmt->bindValue(':offset', $featured_offset, PDO::PARAM_INT);
     $stmt->execute();
@@ -57,7 +57,7 @@ try {
     $new_total_pages = ceil($new_total / $items_per_page);
     
     // Lấy sản phẩm mới (gia_khuyen_mai = 0 hoặc NULL) với phân trang
-    $stmt = $conn->prepare("SELECT * FROM san_pham WHERE gia_khuyen_mai = 0 OR gia_khuyen_mai IS NULL ORDER BY created_at DESC LIMIT :limit OFFSET :offset");
+    $stmt = $conn->prepare("SELECT id_sanpham, ten_sanpham, hinh_anh, gia, gia_khuyen_mai FROM san_pham WHERE gia_khuyen_mai = 0 OR gia_khuyen_mai IS NULL ORDER BY created_at DESC LIMIT :limit OFFSET :offset");
     $stmt->bindValue(':limit', $items_per_page, PDO::PARAM_INT);
     $stmt->bindValue(':offset', $new_offset, PDO::PARAM_INT);
     $stmt->execute();
