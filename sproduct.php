@@ -23,7 +23,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
         
         // Lấy sản phẩm liên quan cùng danh mục
         if ($product && isset($product['id_danhmuc'])) {
-            $stmt = $conn->prepare("SELECT * FROM san_pham 
+            $stmt = $conn->prepare("SELECT id_sanpham, ten_sanpham, hinh_anh, gia, gia_khuyen_mai FROM san_pham 
                                    WHERE id_danhmuc = ? AND id_sanpham != ? 
                                    ORDER BY created_at DESC LIMIT 4");
             $stmt->execute(array($product['id_danhmuc'], $product_id));
