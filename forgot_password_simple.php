@@ -32,11 +32,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             
             if (!$user) {
                 $error = 'Email không tồn tại trong hệ thống!';
-            } elseif (md5($old_password) !== $user['password']) {
+            } elseif (!password_verify($old_password, $user['password']) && !hash_equals($user['password'], md5($old_password))) {
                 $error = 'Mật khẩu cũ không đúng!';
             } else {
                 // Cập nhật mật khẩu mới
-                $hashed_password = md5($new_password);
+                $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
                 
                 $stmt = $conn->prepare("UPDATE user SET password = ? WHERE email = ?");
                 $stmt->execute(array($hashed_password, $email));

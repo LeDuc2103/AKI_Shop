@@ -131,7 +131,7 @@ if (isset($_POST['edit_user'])) {
         $sql = "UPDATE user SET ho_ten = ?, email = ?, phone = ?, dia_chi = ?, vai_tro = ?, ma_vaitro = ?, update_at = ?";
 
         if (!empty($password_new)) {
-            $password_hashed = md5($password_new);
+            $password_hashed = password_hash($password_new, PASSWORD_DEFAULT);
             $sql .= ", password = ?";
             $params[] = $password_hashed;
         }
@@ -156,7 +156,7 @@ if (isset($_POST['add_user'])) {
     if ($result['status'] === 'success') {
         $data = $result['formatted_data'];
         
-        $password = md5($data['password']); 
+        $password = password_hash($data['password'], PASSWORD_DEFAULT); 
         $current_time = date('Y-m-d H:i:s');
         $trang_thai_default = 'active'; 
 

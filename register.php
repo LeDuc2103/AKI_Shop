@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Thêm user mới
                 $stmt = $conn->prepare("INSERT INTO user (ma_user, ho_ten, email, password, phone, dia_chi, vai_tro, trang_thai, created_at) VALUES (?, ?, ?, ?, ?, ?, 'khachhang', 'active', NOW())");
                 
-                if ($stmt->execute(array($next_id, $ho_ten, $email, md5($password), $phone, $dia_chi))) {
+                if ($stmt->execute(array($next_id, $ho_ten, $email, password_hash($password, PASSWORD_DEFAULT), $phone, $dia_chi))) {
                     $success = 'Đăng ký tài khoản thành công!';
                     
                     // Xóa dữ liệu form sau khi đăng ký thành công

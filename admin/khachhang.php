@@ -84,7 +84,7 @@ if (isset($_POST['edit_customer'])) {
         $sql = "UPDATE user SET ho_ten = ?, email = ?, phone = ?, dia_chi = ?, update_at = ?";
 
         if (!empty($password_new)) {
-            $password_hashed = md5($password_new); 
+            $password_hashed = password_hash($password_new, PASSWORD_DEFAULT); 
             $sql .= ", password = ?";
             $params[] = $password_hashed;
         }
@@ -109,7 +109,7 @@ if (isset($_POST['add_customer'])) {
     if ($result['status'] === 'success') {
         $data = $result['formatted_data'];
         
-        $password = md5($data['password']); 
+        $password = password_hash($data['password'], PASSWORD_DEFAULT); 
         $current_time = date('Y-m-d H:i:s');
         $trang_thai_default = 1; // Giả sử 1 là trạng thái mặc định (active)
 
